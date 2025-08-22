@@ -41,7 +41,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     {
       sequelize,
-      modelName: "Building",
+      modelName: "building",
       timestamps: true, // Thêm timestamps để Sequelize tự động cập nhật createdAt & updatedAt
     }
   );

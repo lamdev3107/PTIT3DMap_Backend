@@ -3,22 +3,22 @@
     "username": "root",
     "password": "root",
     "database": "ptit3DMap",
-    "host": "127.0.0.1",
+    "host": "mysql",
     "dialect": "mysql",
     "logging": false
   },
   "test": {
     "username": "root",
-    "password": null,
+    "password": "root",
     "database": "database_test",
-    "host": "127.0.0.1",
+    "host": "mysql",
     "dialect": "mysql"
   },
   "production": {
     "username": "root",
-    "password": null,
+    "password": "root",
     "database": "ptit3DMap",
-    "host": "127.0.0.1",
+    "host": "mysql",
     "dialect": "mysql"
   }
 }

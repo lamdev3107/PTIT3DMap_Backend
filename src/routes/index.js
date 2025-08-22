@@ -6,9 +6,14 @@ import navigationRouter from "./navigation.route";
 import sceneRouter from "./scene.route";
 import authRouter from "./auth.route";
 import homeRouter from "./home.route";
+import express from "express";
+import path from "path";
 const initRoutes = (app) => {
+  // Public folder for uploaded images
+  app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
   app.use("/api/auth", authRouter);
   app.use("/api/buildings", buildingRouter);
+
   app.use("/api/floors", floorRouter);
   app.use("/api/rooms", roomRouter);
   app.use("/api/scenes", sceneRouter);

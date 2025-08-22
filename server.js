@@ -6,7 +6,8 @@ import initRoutes from "./src/routes";
 import cookieParser from "cookie-parser";
 import bodyParser from "body-parser";
 import connectDatabase from "./src/config/database.config";
-import multer from 'multer';
+import multer from "multer";
+const path = require("path");
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use(
   })
 );
 initRoutes(app);
+
 connectDatabase();
 
 const port = process.env.PORT || 8888;

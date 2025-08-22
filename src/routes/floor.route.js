@@ -9,5 +9,6 @@ router.put("/:id", controllers.updateFloor);
 router.get("/:id", controllers.getFloor);
 router.get("/:id/rooms", controllers.getFloorRooms);
 router.get("/:id/scenes", controllers.getFloorScenes);
+// router.put("/:id/scenes", controllers.updateFloorTour);
 
 export default router;

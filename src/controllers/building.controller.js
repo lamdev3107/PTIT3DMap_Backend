@@ -168,6 +168,7 @@ const updateBuilding = async (req, res, next) => {
     const id = req.params.id;
     const { name, description } = req.body;
     const updatePayload = {};
+    console.log("Checking req.file", req.file);
     if (req.file) {
       updatePayload.modelURL = req.file.path;
       updatePayload.modelPublicId = req.file.filename;

@@ -3,20 +3,22 @@ import dotenv from "dotenv";
 dotenv.config();
 
 // Use environment variables for database configuration
-const dbName = process.env.DB_NAME ;
+const dbName = process.env.DB_NAME;
 const dbUser = process.env.DB_USER;
-const dbPassword = process.env.DB_PASSWORD 
-const dbHost = process.env.DB_HOST 
-const sequelize = new Sequelize(
-    dbName, 
-    dbUser,
-    dbPassword,
-  {
-    host:  dbHost,
-    dialect:  "mysql",
-    logging: false,
-  }
+const dbPassword = process.env.DB_PASSWORD;
+const dbHost = process.env.DB_HOST;
+console.log(
+  "Check dbName, dbUser, dbPassword, dbHost",
+  dbName,
+  dbUser,
+  dbPassword,
+  dbHost
 );
+const sequelize = new Sequelize(dbName, dbUser, dbPassword, {
+  host: dbHost,
+  dialect: "mysql",
+  logging: false,
+});
 
 const connectDatabase = async () => {
   try {

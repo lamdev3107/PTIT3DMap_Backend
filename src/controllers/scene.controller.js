@@ -15,37 +15,14 @@ const createNewScene = async (req, res, next) => {
         groupedFiles[index] = file;
       }
     });
-    // Upload files to cloudinary
-    const uploadedFiles = {};
-    for (const [index, file] of Object.entries(groupedFiles)) {
-      try {
-        // Dùng upload_stream thay vì upload với file.buffer
-        const result = await new Promise((resolve, reject) => {
-          const stream = cloudinary.uploader.upload_stream(
-            { resource_type: "auto" },
-            (error, result) => {
-              if (error) {
-                return reject(error);
-              }
-              resolve(result);
-            }
-          );
 
-          // Gửi buffer vào stream
-          stream.end(file.buffer);
-        });
-
-        uploadedFiles[index] = result.secure_url;
-      } catch (error) {
-        console.error(`Error uploading file at index ${index}:`, error);
-      }
-    }
     // Kiểm tra mảng scenes trong body
     const newbody = JSON.parse(JSON.stringify(req.body));
     for (const [key, value] of Object.entries(newbody)) {
       if (key === "scenes") {
         value.map((item, index) => {
-          const panorama = uploadedFiles[index] || null;
+          // ${req.protocol}://${req.get("host")}
+          const panorama = `/uploads/${files[index].filename}` || null;
           scenes.push({
             floorId: item.floorId,
             title: item.title,
@@ -57,7 +34,11 @@ const createNewScene = async (req, res, next) => {
     const newScenes = await db.Scene.bulkCreate(scenes);
 
     // Gửi phản hồi về cho client
-    res.status(200).json({ success: true, data: newScenes });
+    res.status(200).json({
+      success: true,
+      data: newScenes,
+      message: "Tạo scene thành công",
+    });
   } catch (error) {
     next(error);
   }

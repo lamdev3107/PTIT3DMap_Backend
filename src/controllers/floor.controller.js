@@ -117,6 +117,41 @@ const updateFloor = async (req, res, next) => {
   }
 };
 
+const updateFloorTour = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { scenes } = req.body;
+
+    if (!id || !scenes) {
+      return res.status(StatusCodes.BAD_REQUEST).json({
+        success: false,
+        message: "Floor ID and scenes are required",
+        data: null,
+      });
+    }
+
+    const floor = await db.Floor.findByPk(id);
+    if (!floor) {
+      return res.status(StatusCodes.NOT_FOUND).json({
+        success: false,
+        message: "Floor not found",
+        data: null,
+      });
+    }
+
+    // Assuming scenes is an array of scene IDs to be associated with the floor
+    await floor.setScenes(scenes);
+
+    return res.status(200).json({
+      success: true,
+      message: "Floor tour updated successfully",
+      data: floor,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 const getFloorScenes = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -138,11 +173,19 @@ const getFloorScenes = async (req, res, next) => {
         data: null,
       });
     }
+    const scenes = floor.scenes.map((scene) => {
+      return {
+        id: scene.id,
+        title: scene.title,
+        floorId: scene.floorId,
+        panorama: `${req.protocol}://${req.get("host")}/${scene.panorama}`,
+      };
+    });
 
     return res.status(200).json({
       success: true,
       message: "Room scenes fetched successfully",
-      data: floor.scenes, // Changed from floor.Scene to floor.scenes
+      data: scenes, // Changed from floor.Scene to floor.scenes
     });
   } catch (error) {
     next(error);
