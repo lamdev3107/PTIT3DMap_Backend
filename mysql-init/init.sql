@@ -24,10 +24,10 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `buildings`
+-- Table structure for table `Buildings`
 --
 
-CREATE TABLE `buildings` (
+CREATE TABLE `Buildings` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `description` varchar(255) DEFAULT NULL,
@@ -38,10 +38,10 @@ CREATE TABLE `buildings` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `buildings`
+-- Dumping data for table `Buildings`
 --
 
-INSERT INTO `buildings` (`id`, `name`, `description`, `modelURL`, `modelPublicId`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Buildings` (`id`, `name`, `description`, `modelURL`, `modelPublicId`, `createdAt`, `updatedAt`) VALUES
 (3, 'Tòa nhà A2', '', 'https://res.cloudinary.com/dvpbg6p52/image/upload/v1746600349/PTIT3DMap/ub9gntb9gv0fpg2xu62w.glb', 'PTIT3DMap/ub9gntb9gv0fpg2xu62w', '2025-03-23 06:55:15', '2025-05-07 06:45:55'),
 (4, 'Tòa nhà A1', '', 'https://res.cloudinary.com/dvpbg6p52/image/upload/v1746600331/PTIT3DMap/vjlmjv5ikcqigwk4oe1w.glb', 'PTIT3DMap/vjlmjv5ikcqigwk4oe1w', '2025-03-23 07:58:37', '2025-05-07 06:45:33'),
 (5, 'Văn phòng một cửa', '', 'https://res.cloudinary.com/dvpbg6p52/image/upload/v1746605919/PTIT3DMap/ucxttjeqsi8rppdukuig.glb', 'PTIT3DMap/ucxttjeqsi8rppdukuig', '2025-03-23 13:04:42', '2025-05-07 08:18:47'),
@@ -56,10 +56,10 @@ INSERT INTO `buildings` (`id`, `name`, `description`, `modelURL`, `modelPublicId
 -- --------------------------------------------------------
 
 --
--- Table structure for table `floors`
+-- Table structure for table `Floors`
 --
 
-CREATE TABLE `floors` (
+CREATE TABLE `Floors` (
   `id` int(11) NOT NULL,
   `buildingId` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -70,10 +70,10 @@ CREATE TABLE `floors` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `floors`
+-- Dumping data for table `Floors`
 --
 
-INSERT INTO `floors` (`id`, `buildingId`, `name`, `description`, `image`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Floors` (`id`, `buildingId`, `name`, `description`, `image`, `createdAt`, `updatedAt`) VALUES
 (1, 4, 'Tầng 1', '', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1743842709739-tongquantang1.webp?alt=media&token=1d062f79-e985-448c-b00c-c23037c83abb', '2025-03-23 12:38:51', '2025-05-07 06:19:55'),
 (3, 5, 'Văn phòng 1 cửa', '<p>Nhằm tạo sự thuận lợi cho thí sinh, sinh viên và các bậc phụ huynh đến liên hệ, giải quyết các thủ tục hành chính thông thường liên quan tới quá trình tuyển sinh và tổ chức đào tạo tại Cơ sở Hà Đông, Học viện Công nghệ Bưu chính Viễn thông tổ chức, bố trí Bộ phận “một cửa” để tiếp, làm việc với thí sinh, sinh viên (HSSV) theo “cơ chế một cửa”.</p><ul><li><strong>Địa điểm:</strong> Bộ phận giao dịch “Một cửa” – Cơ sở đào tạo Hà Đông</li><li><strong>Nội dung công việc: </strong>hướng dẫn thông tin; tư vấn và tuyển sinh; thu nộp học phí, lệ phí; cấp, chi học bổng và chế độ HSSV; cấp và xác nhận các loại giấy tờ, bảng điểm; giải quyết các thủ tục, chế độ HSSV; giải quyết các thủ tục về thi kết thúc học phần, thi tốt nghiệp; cấp trả hồ sơ HSSV, văn bằng tốt nghiệp</li><li><strong>Thời gian tiếp, làm việc</strong>:</li><li class=\"ql-indent-1\">Các ngày làm việc: buổi sáng từ 8h30 tới 11h30; Buổi chiều từ 14h00 tới 16h30</li><li class=\"ql-indent-1\">Ngoài giờ hành chính: 09h00 tới 11h00, ngày thứ 7 hàng tuần (bộ phận Kế toán)</li></ul>', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1746302039031-tongquanvpmc.png?alt=media&token=ac4965da-d20b-4c86-9b10-479ddd5b6132', '2025-03-24 04:21:13', '2025-05-21 09:38:40'),
 (12, 3, 'Tầng 2', NULL, 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1744278199885-tongquantang1.webp?alt=media&token=6e23a128-63d7-4c3f-a508-83f5df964aae', '2025-04-10 09:43:33', '2025-04-10 09:43:33'),
@@ -104,10 +104,10 @@ INSERT INTO `floors` (`id`, `buildingId`, `name`, `description`, `image`, `creat
 -- --------------------------------------------------------
 
 --
--- Table structure for table `hotspots`
+-- Table structure for table `Hotspots`
 --
 
-CREATE TABLE `hotspots` (
+CREATE TABLE `Hotspots` (
   `id` int(11) NOT NULL,
   `scene` int(11) NOT NULL,
   `sceneId` varchar(255) NOT NULL,
@@ -122,10 +122,10 @@ CREATE TABLE `hotspots` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `navigations`
+-- Table structure for table `Navigations`
 --
 
-CREATE TABLE `navigations` (
+CREATE TABLE `Navigations` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
   `createdAt` datetime NOT NULL DEFAULT current_timestamp(),
@@ -133,20 +133,20 @@ CREATE TABLE `navigations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `navigations`
+-- Dumping data for table `Navigations`
 --
 
-INSERT INTO `navigations` (`id`, `name`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Navigations` (`id`, `name`, `createdAt`, `updatedAt`) VALUES
 (1, 'Khối phòng ban', '2025-03-26 09:59:26', '2025-03-26 09:59:26'),
 (2, 'Đào tạo nghiên cứu', '2025-03-26 10:00:31', '2025-03-26 10:00:31');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `rooms`
+-- Table structure for table `Rooms`
 --
 
-CREATE TABLE `rooms` (
+CREATE TABLE `Rooms` (
   `id` int(11) NOT NULL,
   `roomId` varchar(255) NOT NULL,
   `floorId` int(11) NOT NULL,
@@ -161,10 +161,10 @@ CREATE TABLE `rooms` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `rooms`
+-- Dumping data for table `Rooms`
 --
 
-INSERT INTO `rooms` (`id`, `roomId`, `floorId`, `navigationId`, `name`, `image`, `modelURL`, `modelPublicId`, `description`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Rooms` (`id`, `roomId`, `floorId`, `navigationId`, `name`, `image`, `modelURL`, `modelPublicId`, `description`, `createdAt`, `updatedAt`) VALUES
 (2, '1.0', 1, NULL, 'Sảnh tầng 1', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1743842657196-sanhtang1a1.webp?alt=media&token=4f50bb8e-8f0d-477b-9a8f-dc0b9897939e', '', '', '', '2025-03-26 04:15:18', '2025-05-02 14:30:03'),
 (6, 'G1', 13, NULL, 'Phòng G01', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1745067261213-g01.png?alt=media&token=c0d0dcd7-bc93-4244-9a56-3f380a768751', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-04-19 12:55:53', '2025-05-17 16:41:08'),
 (7, 'G3', 13, NULL, 'Phòng G03', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1746300806964-a2g03.png?alt=media&token=6cf77680-00c0-4109-9eb3-7a40c6c2cf98', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-04-14 11:48:56', '2025-05-21 09:28:17'),
@@ -266,7 +266,7 @@ INSERT INTO `rooms` (`id`, `roomId`, `floorId`, `navigationId`, `name`, `image`,
 (104, '2.3', 32, NULL, 'Phòng nghỉ giáo viên Tầng 2 A3', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1748420048607-pngv.png?alt=media&token=513e93ad-6169-4213-8380-a5824a257b7c', NULL, NULL, NULL, '2025-05-28 08:14:14', '2025-05-28 08:14:14'),
 (105, '2.4', 32, NULL, 'Phòng 204', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1748420073948-204.png?alt=media&token=5122f940-2ccd-4595-af98-2177e07ea25d', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-05-28 08:14:40', '2025-05-28 08:14:40'),
 (106, '2.5', 32, NULL, 'Phòng 205', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1748420103397-205.png?alt=media&token=52f6f8e6-3955-435d-8baf-386618770526', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-05-28 08:15:14', '2025-05-28 08:15:14');
-INSERT INTO `rooms` (`id`, `roomId`, `floorId`, `navigationId`, `name`, `image`, `modelURL`, `modelPublicId`, `description`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Rooms` (`id`, `roomId`, `floorId`, `navigationId`, `name`, `image`, `modelURL`, `modelPublicId`, `description`, `createdAt`, `updatedAt`) VALUES
 (107, '2.6', 32, NULL, 'Phòng 206', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1748420131278-206.png?alt=media&token=0456ede8-b153-4d4c-bd8d-57a45d869cdb', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-05-28 08:15:36', '2025-05-28 08:15:36'),
 (108, '2.7', 32, NULL, 'Phòng 207', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1748420160336-207.png?alt=media&token=8eac6f18-e166-4ef5-80c3-ea478241bea1', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-05-28 08:16:08', '2025-05-28 08:16:08'),
 (109, '2.8', 32, NULL, 'Phòng 208', 'https://firebasestorage.googleapis.com/v0/b/whatapps-clone-c9c98.appspot.com/o/files%2F1748420182517-208.png?alt=media&token=2f75f9ca-d466-422d-88f4-471427cf08c4', NULL, NULL, '<p>	Phòng học tại PTIT mang nét thiết kế hiện đại, tối giản nhưng vẫn đảm bảo đầy đủ tiện nghi phục vụ học tập. Không gian rộng rãi, thoáng đãng với sức chứa từ 40 đến 80 sinh viên, được bố trí ghế bàn liền kề, sắp xếp ngay ngắn theo từng hàng, hướng về phía bục giảng.</p><p>	Một phòng học tiêu chuẩn có diện tích khoảng <strong>60 đến 80 mét vuông</strong>, với <strong>chiều dài dao động từ 10 đến 12 mét</strong>, <strong>chiều rộng từ 6 đến 7 mét</strong>. Tỷ lệ chiều dài – chiều rộng được thiết kế hợp lý để đảm bảo mọi sinh viên trong lớp đều có tầm nhìn tốt đến bảng giảng và màn chiếu. </p><p>	Mỗi phòng đều được trang bị máy chiếu, bảng trắng hoặc bảng đen, cùng micro và hệ thống loa hỗ trợ giảng dạy. Điều hòa hai chiều được lắp đặt để đảm bảo nhiệt độ ổn định, phù hợp với cả mùa hè và mùa đông. Một số phòng còn có Wi-Fi mạnh và ổ cắm điện tại từng dãy bàn, thuận tiện cho sinh viên sử dụng laptop trong các tiết học chuyên ngành.</p>', '2025-05-28 08:16:29', '2025-05-28 08:16:29'),
@@ -291,10 +291,10 @@ INSERT INTO `rooms` (`id`, `roomId`, `floorId`, `navigationId`, `name`, `image`,
 -- --------------------------------------------------------
 
 --
--- Table structure for table `scenes`
+-- Table structure for table `Scenes`
 --
 
-CREATE TABLE `scenes` (
+CREATE TABLE `Scenes` (
   `id` int(11) NOT NULL,
   `floorId` int(11) NOT NULL,
   `title` varchar(255) NOT NULL,
@@ -304,10 +304,10 @@ CREATE TABLE `scenes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `scenes`
+-- Dumping data for table `Scenes`
 --
 
-INSERT INTO `scenes` (`id`, `floorId`, `title`, `panorama`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Scenes` (`id`, `floorId`, `title`, `panorama`, `createdAt`, `updatedAt`) VALUES
 (27, 35, 'can_tin', 'uploads/can_tin.jpg', '2025-05-28 20:06:33', '2025-05-28 20:06:33'),
 (28, 12, 'A2105', '/uploads/A2105.jpg', '2025-06-01 04:56:39', '2025-06-01 04:56:39'),
 (29, 12, 'A2G01', '/uploads/A2G01.jpg', '2025-06-01 04:56:39', '2025-06-01 04:56:39'),
@@ -326,27 +326,27 @@ INSERT INTO `scenes` (`id`, `floorId`, `title`, `panorama`, `createdAt`, `update
 -- --------------------------------------------------------
 
 --
--- Table structure for table `sequelizemeta`
+-- Table structure for table `Sequelizemeta`
 --
 
-CREATE TABLE `sequelizemeta` (
+CREATE TABLE `Sequelizemeta` (
   `name` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
--- Dumping data for table `sequelizemeta`
+-- Dumping data for table `Sequelizemeta`
 --
 
-INSERT INTO `sequelizemeta` (`name`) VALUES
+INSERT INTO `Sequelizemeta` (`name`) VALUES
 ('20250322024456-create-user.js');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Table structure for table `Users`
 --
 
-CREATE TABLE `users` (
+CREATE TABLE `Users` (
   `id` int(11) NOT NULL,
   `name` varchar(255) DEFAULT NULL,
   `email` varchar(255) DEFAULT NULL,
@@ -357,10 +357,10 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Dumping data for table `Users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `createdAt`, `updatedAt`) VALUES
+INSERT INTO `Users` (`id`, `name`, `email`, `password`, `role`, `createdAt`, `updatedAt`) VALUES
 (1, 'PTIT Admin', 'admin@ptit.edu.vn', '123456', 'admin', '0000-00-00 00:00:00', '0000-00-00 00:00:00');
 
 --
@@ -368,54 +368,54 @@ INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `createdAt`, `up
 --
 
 --
--- Indexes for table `buildings`
+-- Indexes for table `Buildings`
 --
-ALTER TABLE `buildings`
+ALTER TABLE `Buildings`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `floors`
+-- Indexes for table `Floors`
 --
-ALTER TABLE `floors`
+ALTER TABLE `Floors`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `hotspots`
+-- Indexes for table `Hotspots`
 --
-ALTER TABLE `hotspots`
+ALTER TABLE `Hotspots`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_hotspot_scene` (`scene`);
 
 --
--- Indexes for table `navigations`
+-- Indexes for table `Navigations`
 --
-ALTER TABLE `navigations`
+ALTER TABLE `Navigations`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `rooms`
+-- Indexes for table `Rooms`
 --
-ALTER TABLE `rooms`
+ALTER TABLE `Rooms`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `scenes`
+-- Indexes for table `Scenes`
 --
-ALTER TABLE `scenes`
+ALTER TABLE `Scenes`
   ADD PRIMARY KEY (`id`),
   ADD KEY `fk_scene_floor` (`floorId`);
 
 --
--- Indexes for table `sequelizemeta`
+-- Indexes for table `Sequelizemeta`
 --
-ALTER TABLE `sequelizemeta`
+ALTER TABLE `Sequelizemeta`
   ADD PRIMARY KEY (`name`),
   ADD UNIQUE KEY `name` (`name`);
 
 --
--- Indexes for table `users`
+-- Indexes for table `Users`
 --
-ALTER TABLE `users`
+ALTER TABLE `Users`
   ADD PRIMARY KEY (`id`);
 
 --
@@ -423,45 +423,45 @@ ALTER TABLE `users`
 --
 
 --
--- AUTO_INCREMENT for table `buildings`
+-- AUTO_INCREMENT for table `Buildings`
 --
-ALTER TABLE `buildings`
+ALTER TABLE `Buildings`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
--- AUTO_INCREMENT for table `floors`
+-- AUTO_INCREMENT for table `Floors`
 --
-ALTER TABLE `floors`
+ALTER TABLE `Floors`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
--- AUTO_INCREMENT for table `hotspots`
+-- AUTO_INCREMENT for table `Hotspots`
 --
-ALTER TABLE `hotspots`
+ALTER TABLE `Hotspots`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `navigations`
+-- AUTO_INCREMENT for table `Navigations`
 --
-ALTER TABLE `navigations`
+ALTER TABLE `Navigations`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `rooms`
+-- AUTO_INCREMENT for table `Rooms`
 --
-ALTER TABLE `rooms`
+ALTER TABLE `Rooms`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=128;
 
 --
--- AUTO_INCREMENT for table `scenes`
+-- AUTO_INCREMENT for table `Scenes`
 --
-ALTER TABLE `scenes`
+ALTER TABLE `Scenes`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT for table `Users`
 --
-ALTER TABLE `users`
+ALTER TABLE `Users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
@@ -469,16 +469,16 @@ ALTER TABLE `users`
 --
 
 --
--- Constraints for table `hotspots`
+-- Constraints for table `Hotspots`
 --
-ALTER TABLE `hotspots`
-  ADD CONSTRAINT `fk_hotspot_scene` FOREIGN KEY (`scene`) REFERENCES `scenes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `Hotspots`
+  ADD CONSTRAINT `fk_hotspot_scene` FOREIGN KEY (`scene`) REFERENCES `Scenes` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `scenes`
+-- Constraints for table `Scenes`
 --
-ALTER TABLE `scenes`
-  ADD CONSTRAINT `fk_scene_floor` FOREIGN KEY (`floorId`) REFERENCES `floors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `Scenes`
+  ADD CONSTRAINT `fk_scene_floor` FOREIGN KEY (`floorId`) REFERENCES `Floors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
