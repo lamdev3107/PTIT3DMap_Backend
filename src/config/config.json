@@ -2,23 +2,23 @@
   "development": {
     "username": "root",
     "password": "root",
-    "database": "ptit3DMap",
-    "host": "mysql",
+    "database": "ptit3dmap",
+    "host": "127.0.0.1",
     "dialect": "mysql",
     "logging": false
   },
   "test": {
     "username": "root",
     "password": "root",
-    "database": "database_test",
-    "host": "mysql",
+    "database": "ptit3dmap",
+    "host": "localhost",
     "dialect": "mysql"
   },
   "production": {
     "username": "root",
     "password": "root",
     "database": "ptit3DMap",
-    "host": "mysql",
+    "host": "localhost",
     "dialect": "mysql"
   }
 }
